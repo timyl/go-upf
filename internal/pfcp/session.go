@@ -259,10 +259,13 @@ func (s *PfcpServer) handleSessionModificationRequest(
 		}
 	}
 
+	sess.log.Infof("Mod UpdateQER count: %d", len(req.UpdateQER))
 	for _, i := range req.UpdateQER {
 		err = sess.UpdateQER(i)
 		if err != nil {
 			sess.log.Errorf("Mod UpdateQER error: %+v", err)
+		} else {
+			sess.log.Infof("Mod UpdateQER success")
 		}
 	}
 

@@ -1075,6 +1075,7 @@ func (g *Gtp5g) UpdateQER(lSeid uint64, req *ie.IE) error {
 	}
 
 	oid := gtp5gnl.OID{lSeid, qerid}
+	g.log.Infof("UpdateQER: lSeid=%d qerid=%d attrs_count=%d", lSeid, qerid, len(attrs))
 	return gtp5gnl.UpdateQEROID(g.client, g.link.link, oid, attrs)
 }
 
